@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Electric Bill Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">⚡</div>
+    <div>
+      <div class="brand">SMART ENERGY</div>
+      <div class="brand-sub">Electricity usage & bill estimator</div>
+    </div>
+    <span class="project-tag">C LANGUAGE PROJECT</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SMART ELECTRIC BILL CALCULATOR</p>
+        <h1>Know your usage.<br><span>Control your bill.</span></h1>
+        <p class="hero-copy">Estimate monthly electricity consumption and calculate your bill appliance by appliance.</p>
+      </div>
+      <div class="hero-icon">ϟ</div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="summary-card">
+        <div class="summary-label">TOTAL MONTHLY UNITS</div>
+        <div class="summary-value" id="totalUnits">0.00 <small>kWh</small></div>
+        <div class="summary-note">1 unit = 1 kWh</div>
+      </article>
+      <article class="summary-card bill-card">
+        <div class="summary-label">ESTIMATED MONTHLY BILL</div>
+        <div class="summary-value" id="totalBill">₹0.00</div>
+        <div class="summary-note">Includes fixed charge & 5% duty</div>
+      </article>
+      <article class="summary-card">
+        <div class="summary-label">APPLIANCES ADDED</div>
+        <div class="summary-value" id="applianceCount">0</div>
+        <div class="summary-note">Based on your entries</div>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">INPUT DETAILS</p>
+            <h2>Add an appliance</h2>
+          </div>
+          <span class="step">01</span>
+        </div>
+        <form id="applianceForm">
+          <label for="applianceName">Appliance name</label>
+          <input id="applianceName" type="text" placeholder="e.g. Ceiling Fan" required maxlength="40">
+          <div class="two-col">
+            <div>
+              <label for="watts">Power rating (Watts)</label>
+              <input id="watts" type="number" min="0" step="any" placeholder="e.g. 75" required>
+            </div>
+            <div>
+              <label for="hours">Hours used per day</label>
+              <input id="hours" type="number" min="0" max="24" step="any" placeholder="e.g. 8" required>
+            </div>
+          </div>
+          <label for="days">Billing period</label>
+          <select id="days">
+            <option value="30">30 days</option>
+            <option value="31">31 days</option>
+            <option value="28">28 days</option>
+          </select>
+          <button class="primary-btn" type="submit">＋ Add appliance</button>
+        </form>
+        <div class="tip"><strong>Tip:</strong> Check the wattage label on your appliance for a more realistic estimate.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">YOUR CONSUMPTION</p>
+            <h2>Appliance breakdown</h2>
+          </div>
+          <span class="step">02</span>
+        </div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">ϟ</div>
+          <strong>No appliances yet</strong>
+          <span>Add an appliance to see its monthly usage here.</span>
+        </div>
+        <div id="applianceList" class="appliance-list"></div>
+        <button id="clearBtn" class="text-btn" type="button" hidden>Clear all appliances</button>
+      </section>
+    </div>
+
+    <section class="panel bill-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">BILL ESTIMATE</p>
+          <h2>Tariff calculation</h2>
+        </div>
+        <span class="step">03</span>
+      </div>
+      <div class="bill-details">
+        <div><span>Energy charges</span><strong id="energyCharge">₹0.00</strong></div>
+        <div><span>Fixed charge</span><strong>₹50.00</strong></div>
+        <div><span>Electricity duty (5%)</span><strong id="duty">₹2.50</strong></div>
+        <div class="grand-total"><span>Estimated total</span><strong id="grandTotal">₹0.00</strong></div>
+      </div>
+      <div class="budget-row">
+        <div>
+          <label for="budget">Monthly budget (₹)</label>
+          <input id="budget" type="number" min="0" value="1500">
+        </div>
+        <div id="budgetStatus" class="budget-status">Add appliances to check your budget.</div>
+      </div>
+    </section>
+
+    <section class="tariff-panel">
+      <div>
+        <p class="eyebrow">PROJECT TARIFF</p>
+        <h2>Electricity rates used</h2>
+        <p>Illustrative rates from the project presentation. Actual utility tariffs may differ.</p>
+      </div>
+      <div class="tariff-table">
+        <div><span>0–100 units</span><strong>₹3 / unit</strong></div>
+        <div><span>101–200 units</span><strong>₹5 / unit</strong></div>
+        <div><span>201–300 units</span><strong>₹7 / unit</strong></div>
+        <div><span>Above 300 units</span><strong>₹9 / unit</strong></div>
+      </div>
+    </section>
+
+    <footer>SMART ELECTRIC BILL CALCULATOR <span>•</span> Basic Electrical Engineering Project</footer>
+  </main>
+  <script src="calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
